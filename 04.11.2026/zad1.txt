@@ -1,0 +1,22 @@
+alter table projekt 
+drop column menadzer_projektu;
+
+alter table zadanie
+drop column id_pracownicy;
+
+alter table pracownicy
+drop column id_pracownicy;
+
+alter table parcowniy
+add id_pracownika int PRIMARY KEY auto_increment;
+
+alter table projekt
+add menadzer_projektu int,
+add foreign key (menadzer_projektu) references pracownicy(id_pracownicy) on delete set null;
+
+alter table zadanie
+add pracownik int,
+add foreign key (pracownik) references pracownicy(id_pracownicy) on delete set null;
+
+
+

@@ -1,0 +1,10 @@
+alter table zadanie
+drop column id_projektu;
+
+alter table zadanie
+add projekt int,
+add Foregin key (projekt) referenc projekt(id_projektu) on delete set null;
+
+delete from projekt where id_projekt = 1;
+
+select * from zadanie where projekty = null

@@ -1,0 +1,20 @@
+alter table zadanie
+add godziny_szacowane int default 8;
+
+update zadanie
+set godziny_szacowane = 4 where id_zadania = 1;
+update zadanie
+set godziny_szacowane = 12 where id_zadania = 2;
+update zadanie
+set godziny_szacowane = 16 where id_zadania = 3;
+
+alter table zadanie
+alter column godziny_szacowane set default 6;
+
+insert into zadanie(nazwa_zadania,pracownik)
+value('test1',3);
+
+select * from zadanie;
+
+delete from zadanie where nazwa_zadania = 'test1'
+
