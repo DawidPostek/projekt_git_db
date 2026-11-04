@@ -3,8 +3,8 @@ drop column id_projektu;
 
 alter table zadanie
 add projekt int,
-add Foregin key (projekt) referenc projekt(id_projektu) on delete set null;
+add Foreign key (projekt) referenc projekt(id_projektu) on delete set null;
 
-delete from projekt where id_projekt = 1;
+delete from projekt where id_projektu = 1;
 
-select * from zadanie where projekty = null
+select * from zadanie where projekt is null
