@@ -4,12 +4,12 @@ add opis_projektu varchar(50);
 alter table projekt
 alter column opis_projektu varchar(200);
 
-update zadanie
+update projekt
 set opis_projektu = 'MVP' where id_projektu = 1;
-update zadanie
+update projekt
 set opis_projektu = 'pilne wdrożenie' where id_projektu = 2;
 
-alter table
+alter table projekt
 drop column opis_projektu;
 
 
