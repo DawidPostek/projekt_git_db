@@ -16,7 +16,7 @@ add foreign key (menadzer_projektu) references pracownicy(id_pracownicy) on dele
 
 alter table zadanie
 add pracownik int,
-add foreign key (pracownik) references pracownicy(id_pracownicy) on delete set null;
+add foreign key (pracownik) references pracownicy(id_pracownika) on delete set null;
 
 
 
