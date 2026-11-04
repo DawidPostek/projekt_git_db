@@ -1,0 +1,18 @@
+Create table sprint(
+id_sprintu int Primary key auto_increment,
+numer_sprintu int(500),
+data_rozpoczęcia date,
+data_zakonczenia date
+);
+
+alter table zadania
+add id_sprint int,
+Foregin key (id_sprint) references sprint(id_sprintu) on delete set null;
+
+insert into sprint
+value(1,'1','2016-06-12','2016-06-13');
+
+insert into zadania(nazwa_zadania,id_pracownicy,id_sprint)
+value
+('print1',1,1),
+('print1',2,1);

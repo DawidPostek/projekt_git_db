@@ -1,0 +1,30 @@
+crate table status(
+id_statusu int Primary key auto_increment,
+nazwa_statusu varchar(20)
+);
+
+insert into status
+value
+(1,'s1'),
+(2,'s2'),
+(3,'s3');
+
+create table zadania_has_status(
+id_zdarzenia int Primary key auto_increment,
+id_zadania int,
+id_statusu int,
+data_zadania date set default CURRENT_TIMESTAMP
+Foregin key (id_zadania) referenc zadania(id_zadania),
+Foregin key (id_statusu) referenc status(id_statusu)
+);
+
+insert into zadania_has_status
+value
+(1,3,2,'2024-02-27'),
+(2,2,1,'2020-10-27'),
+(3,1,3,CURRENT_TIMESTAMP);
+
+Delete from projekt where id_projektu = 1;
+select * from zadanie;
+
+Drop table sprint;
