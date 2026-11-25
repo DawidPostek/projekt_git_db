@@ -1,0 +1,64 @@
+select AVG(pensja) from employee;
+select JOB_POSITION_ID,AVG(pensja),count(JOB_POSITION_ID) from employee
+group by JOB_POSITION_ID;
+select DEPARTMENT_ID,round(avg("2026"-year(BIRTH_DATE))) from employee 
+group by DEPARTMENT_ID;
+select DEPARTMENT_ID,sum(pensja) from employee
+group by DEPARTMENT_ID
+order by sum(pensja) desc;
+SELECT JOB_POSITION_ID,avg(pensja) FROM isi_postekd.employee
+group by JOB_POSITION_ID
+having count(EMPLOYEE_NAME)>=3 and avg(pensja)>3000;
+SELECT DEPARTMENT_ID,count(distinct pensja ) FROM isi_postekd.employee
+group by DEPARTMENT_ID
+having count(EMPLOYEE_NAME)>4
+order by count(distinct pensja ) ;
+create table department as select * from company_2025.DEPARTMENT;
+create table job_position as select * from company_2025.JOB_POSITION;
+select DEPARTMENT_NAME,count(employee.EMPLOYEE_NAME) from department
+join employee on department.DEPARTMENT_ID=employee.DEPARTMENT_ID
+group by DEPARTMENT_NAME;
+SELECT DEPARTMENT_NAME,concat(employee.FIRST_NAME,employee.LAST_NAME) FROM isi_postekd.department
+join employee on department.DEPARTMENT_ID=employee.DEPARTMENT_ID;
+SELECT DEPARTMENT_NAME,concat(employee.FIRST_NAME,employee.LAST_NAME) FROM isi_postekd.department
+join employee on department.DEPARTMENT_ID=employee.DEPARTMENT_ID;
+SELECT LAST_NAME BIRTH_DATE,job_position.POSITION_NAME FROM isi_postekd.employee
+natural join job_position
+where year(BIRTH_DATE)>1989 and year(BIRTH_DATE)<2000;
+SELECT FIRST_NAME,LAST_NAME,BIRTH_DATE FROM isi_postekd.employee
+INNER JOIN job_position ON employee.JOB_POSITION_ID = job_position.JOB_POSITION_ID
+where job_position.POSITION_NAME = "Magazynier"
+order by BIRTH_DATE desc
+limit 5;
+SELECT concat(b.SHORT_NAME," - ",a.SHORT_NAME) FROM isi_postekd.client as a
+join client as b on a.CLIENT_ID = b.CLIENT_ID+5;
+SELECT POSITION_NAME,avg(employee.pensja),count(EMPLOYEE_NAME) FROM isi_postekd.job_position
+join employee on job_position.JOB_POSITION_ID=employee.JOB_POSITION_ID
+join department on department.DEPARTMENT_ID = employee.DEPARTMENT_ID
+where department.DEPARTMENT_NAME not in ('IT','HR')
+group by job_position.POSITION_NAME,job_position.JOB_POSITION_ID
+having	count(EMPLOYEE_NAME)>=3;
+
+SELECT 
+    POSITION_NAME,
+    FIRST_NAME,
+    LAST_NAME,
+    BIRTH_DATE,
+    DEPARTMENT_NAME
+FROM
+    isi_postekd.job_position
+        JOIN
+    employee ON job_position.JOB_POSITION_ID = employee.JOB_POSITION_ID
+        JOIN
+    department ON employee.DEPARTMENT_ID = department.DEPARTMENT_ID
+        JOIN
+    (SELECT 
+        JOB_POSITION_ID,
+            MIN(BIRTH_DATE) AS minb,
+            MAX(BIRTH_DATE) AS maxb
+    FROM
+        employee
+    GROUP BY JOB_POSITION_ID) AS skrajne ON employee.JOB_POSITION_ID = skrajne.JOB_POSITION_ID
+        AND (employee.BIRTH_DATE = maxb
+        OR employee.BIRTH_DATE = minb)
+ORDER BY job_position.POSITION_NAME , employee.BIRTH_DATE;
