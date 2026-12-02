@@ -1,0 +1,13 @@
+select * from client 
+left join orders on client.CLIENT_ID = orders.CLIENT_ID
+where	ORDER_ID is null;
+
+select * from client
+where CLIENT_ID not in (select CLIENT_ID from orders);
+select UNIT_NAME from inventory
+right join unit on unit.UNIT_ID = inventory.UNIT_ID
+where inventory.UNIT_ID is null;
+SELECT PRODUCT_NAME,avg(SELL_PRICE-PURCHASE_PRICE) as ru FROM isi_postekd.product
+join order_position on product.PRODUCT_ID = order_position.PRODUCT_ID
+group by PRODUCT_NAME
+order by ru desc ;
