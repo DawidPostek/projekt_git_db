@@ -1,0 +1,66 @@
+select * from client 
+left join orders on client.CLIENT_ID = orders.CLIENT_ID
+where	ORDER_ID is null;
+
+select * from client
+where CLIENT_ID not in (select CLIENT_ID from orders);
+
+select UNIT_NAME from inventory
+right join unit on unit.UNIT_ID = inventory.UNIT_ID
+where inventory.UNIT_ID is null;
+
+SELECT PRODUCT_NAME,avg(SELL_PRICE-PURCHASE_PRICE) as ru FROM isi_postekd.product
+join order_position on product.PRODUCT_ID = order_position.PRODUCT_ID
+group by PRODUCT_NAME
+order by ru desc ;
+
+select distinct DEPARTMENT_NAME from department
+left join employee on employee.DEPARTMENT_ID = department.DEPARTMENT_ID
+left join orders on orders.EMPLOYEE_ID = employee.EMPLOYEE_NAME
+where orders.EMPLOYEE_ID is not null;
+
+select DEPARTMENT_NAME,sum(order_position.SELL_PRICE) from department
+left join employee on employee.DEPARTMENT_ID = department.DEPARTMENT_ID
+left join orders on orders.EMPLOYEE_ID = employee.EMPLOYEE_NAME
+left join order_position on order_position.ORDER_ID = orders.ORDER_ID
+group by DEPARTMENT_NAME;
+
+select DEPARTMENT_NAME,STATUS_NAME,sum(order_position.SELL_PRICE) from department
+left join employee on employee.DEPARTMENT_ID = department.DEPARTMENT_ID
+left join orders on orders.EMPLOYEE_ID = employee.EMPLOYEE_NAME
+left join order_position on order_position.ORDER_ID = orders.ORDER_ID
+left join orders_status on orders.ORDER_STATUS = orders_status.STATUS_ID
+group by DEPARTMENT_NAME,STATUS_NAME;
+
+select concat(PRODUCT_NAME," ","(",DESCRIPTION,")") as prodact from product
+
+select concat_ws(",",PRODUCT_ID,CATEGORY_ID,PRODUCT_NAME,PURCHASE_PRICE,DESCRIPTION) as "all" from product
+
+select DEPARTMENT_NAME,group_concat(employee.EMPLOYEE_NAME," ",employee.LAST_NAME) as employee from department
+join employee on employee.DEPARTMENT_ID = department.DEPARTMENT_ID
+group by DEPARTMENT_NAME ;
+
+select CATEGORY_NAME,group_concat(product.PRODUCT_NAME order by PRODUCT_NAME)  from category
+join product on product.CATEGORY_ID = category.CATEGORY_ID
+left join order_position on order_position.PRODUCT_ID = product.PRODUCT_ID
+where order_position.PRODUCT_ID is null
+group by CATEGORY_NAME;
+
+SELECT ORDER_ID,
+if(ORDER_STATUS in (3,4,7,10),"Zakończone","Inny")
+ FROM isi_postekd.orders;
+
+SELECT PRODUCT_NAME,
+case 
+when inventory.AMOUNT = 0 then "Brak"
+when inventory.AMOUNT>0 and inventory.AMOUNT<10 then "Mała ilość"
+when inventory.AMOUNT>9 and inventory.AMOUNT<=30 then "Srednia ilość"
+when inventory.AMOUNT>30 then "Duża ilość"
+end as ile
+ from isi_postekd.product
+ join inventory on inventory.PRODUCT_ID = product.PRODUCT_ID ;
+
+SELECT ifnull(TAX_IDENTIFIER,"Klient indywidualny") FROM isi_postekd.client;
+
+SELECT CITY,substr(POSTAL_CODE,1,2) FROM isi_postekd.client_address;
+
