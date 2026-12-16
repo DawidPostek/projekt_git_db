@@ -64,3 +64,5 @@ SELECT ifnull(TAX_IDENTIFIER,"Klient indywidualny") FROM isi_postekd.client;
 
 SELECT CITY,substr(POSTAL_CODE,1,2) FROM isi_postekd.client_address;
 
+SELECT  CITY, group_concat(distinct substr(POSTAL_CODE,1,2)) as post_code FROM isi_postekd.client_address
+group by CITY;
